@@ -1,0 +1,355 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATLAB Physics &mdash; Project Airsim 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="No Physics" href="no_physics.html" />
+    <link rel="prev" title="JSBSim Physics" href="jsbsim.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Project Airsim
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../transition_from_airsim.html">Transitioning from AirSim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system_specs.html">System Specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions (FAQ)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/use_prebuilt.html">Using Pre-built Binary Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/use_source.html">Build From Source as a Developer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../client_setup.html">Project AirSim Client Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../use_plugin.html">Using Project AirSim Plugin in Custom Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tile_actors.html">Tile Camera and HTTP Tile Server Actors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/dev_setup_linux.html">Developer Initial Setup for Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/dev_setup_win.html">Developer Initial Setup for Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/dev_setup_macos.html">Developer Setup for macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/vscode_user_settings.html">Optional VS Code User Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/headless_cloud.html">Running Headless (Docker)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unreal_vehicle_blueprint_setup.html">Unreal Vehicle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wheeled_vehicle.html">Native Wheeled Vehicles</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration JSONC Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../config_scene.html">Scene Configuration Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../config_robot.html">Robot Configuration Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiple_robots.html">Multiple Robots in a Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line_switches.html">Command Line Switches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line_switches.html#environment-variables">Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gis_scenes.html">GIS Scenes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modify_drone_physical.html">How to Modify a Drone’s Physical Geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modify_drone_visual.html">How to Modify a Drone’s Visual Appearance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="fast-physics.html">Fast Physics for Drones</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jsbsim.html">JSBSim Physics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">MATLAB Physics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#release-compatibility">Release compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#one-time-setup">One-time setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#matlab-engine-api-for-python">MATLAB Engine API for Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-the-simulink-mex-bridges">Build the Simulink MEX bridges</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#desktop-startup">Desktop startup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-an-example">Run an example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transport-lifecycle">Transport lifecycle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#stopping-a-model-while-its-peer-is-unavailable">Stopping a model while its peer is unavailable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#testing-the-stock-blocks">Testing the stock blocks</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="no_physics.html">No Physics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sensors</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/camera_capture_settings.html">Supported imaging/capture camera customizations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/camera_capture_settings.html#sample-config">Sample config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/camera_post_processing_with_nn.html">Camera Images Post processing using Neural Network models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/camera_post_processing_with_nn.html#image-post-processing-settings">Image post processing settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/camera_post_processing_with_nn.html#post-processing-model-settings">Post processing model settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/camera_streaming.html">Camera Streaming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/qgc_video_stream.html">Camera Video Stream to QGroundControl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/segmentation.html">Segmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/lidar.html">Lidar sensor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/lidar.html#lidar-sensor-settings">Lidar sensor settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/radar.html">Radar sensor overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/radar.html#radar-sensor-settings">Radar sensor settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/battery.html">Battery sensor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/battery.html#battery-sensor-settings">Battery sensor settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sensors/display.html">Sensor data visualization/display</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controllers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/controllers.html">Flight Controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/simple_flight.html">Simple Flight Controller for Drones</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/ardupilot.html">ArduPilot Flight Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/px4/px4.html">PX4 Autopilot Flight Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/px4/px4_build.html">Building PX4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/px4/px4_hitl.html">Using a PX4 Controller as Hardware-In-The-Loop (HITL)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/px4/px4_lockstep.html">PX4 Lockstep Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/px4/px4_multi_vehicle.html">PX4 with Multiple Robots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/px4/px4_sitl.html">Using a PX4 Controller as Software-In-The-Loop (SITL)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers/px4/px4_sitl_wsl2.html">PX4 Software-in-the-Loop with WSL 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Scene &amp; Simulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../scene/sim_clock.html">Simulation Clock</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scene/weather_visual_effects.html">Weather Visual Effects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/scene/sim_clock_internal.html">Simulation Clock</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">APIs &amp; Programmatic Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp_client.html">Project AirSim C++ Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ros/ros2.html">Project AirSim ROS2 C++ Bridge</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python Client API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://iamaisim.github.io/ProjectAirSim/client_api/index.html">Python Client API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Project Airsim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">MATLAB Physics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/physics/matlab.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="matlab-physics">
+<h1>MATLAB Physics<a class="headerlink" href="#matlab-physics" title="Link to this heading"></a></h1>
+<p>Project AirSim connects existing MATLAB/Simulink models to the simulation through TCP request/reply bridges. A physics model receives actuator loads, environment data, and collision information, then returns vehicle kinematics. A controller model receives vehicle state and sensor measurements, then returns actuator commands. The stock examples demonstrate each interface separately and together.</p>
+<p>The physics bridge supports up to eight rotors and eight control surfaces. The stock physics model uses the Aerospace Blockset 6DOF block; FastPhysics is used only in the controller-only example.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>MATLAB and Simulink with Aerospace Blockset for the stock physics models.</p></li>
+<li><p>UAV Toolbox for the controller-only example’s Waypoint Follower block.</p></li>
+<li><p>A 64-bit Python interpreter compatible with the installed MATLAB release and the Project AirSim client, in an activated virtual environment.</p></li>
+<li><p>A compatible C++ MEX compiler when building the bridges from source.</p></li>
+<li><p>A running Project AirSim simulation server, such as the Blocks environment in the Unreal editor.</p></li>
+</ul>
+<p>Use MathWorks’ <a class="reference external" href="https://www.mathworks.com/support/requirements/python-compatibility.html">Python compatibility table</a> and <a class="reference external" href="https://www.mathworks.com/support/requirements/supported-compilers.html">supported compilers</a> for the selected release. MATLAB release, Python version, and MEX compiler compatibility are separate requirements.</p>
+<section id="release-compatibility">
+<h3>Release compatibility<a class="headerlink" href="#release-compatibility" title="Link to this heading"></a></h3>
+<p>The MEX build scripts and stock examples have been tested with MATLAB R2026b on Linux. For other releases and for Windows, confirm Python and compiler support in the MathWorks tables above.</p>
+</section>
+</section>
+<section id="one-time-setup">
+<h2>One-time setup<a class="headerlink" href="#one-time-setup" title="Link to this heading"></a></h2>
+<section id="matlab-engine-api-for-python">
+<h3>MATLAB Engine API for Python<a class="headerlink" href="#matlab-engine-api-for-python" title="Link to this heading"></a></h3>
+<p>Activate the Python environment used by the Project AirSim client. In the MATLAB Command Window, run <code class="docutils literal notranslate"><span class="pre">matlabroot</span></code> to find the installation folder, then install the Engine package from that folder:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="s2">"&lt;matlabroot&gt;/extern/engines/python"</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"import matlab.engine; print(matlab.engine.__file__)"</span>
+</pre></div>
+</div>
+<p>Installing from the MATLAB folder can require write access to that folder, for example an Administrator command prompt on Windows. Alternatively, install the <code class="docutils literal notranslate"><span class="pre">matlabengine</span></code> package from PyPI with the version that matches the MATLAB release. In R2026a and later, MATLAB also includes a preinstalled Engine package in <code class="docutils literal notranslate"><span class="pre">&lt;matlabroot&gt;/extern/engines/python/dist</span></code>, which can be added to <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> instead of installing it.</p>
+<p>Use the Engine package from the same MATLAB release as the desktop session. See MathWorks’ <a class="reference external" href="https://www.mathworks.com/help/matlab/matlab_external/install-the-matlab-engine-for-python.html">Engine installation instructions</a> for details.</p>
+</section>
+<section id="build-the-simulink-mex-bridges">
+<h3>Build the Simulink MEX bridges<a class="headerlink" href="#build-the-simulink-mex-bridges" title="Link to this heading"></a></h3>
+<p>Prebuilt MEX bridges for Windows (<code class="docutils literal notranslate"><span class="pre">.mexw64</span></code>) and Linux (<code class="docutils literal notranslate"><span class="pre">.mexa64</span></code>) are included in <code class="docutils literal notranslate"><span class="pre">client/python/example_user_scripts/simulink/</span></code>. Build them from source when they do not load in the installed MATLAB release or when the bridge sources change.</p>
+<p>First, build the sim libs as described in <strong><a class="reference internal" href="../development/use_source.html"><span class="std std-doc">Build From Source as a Developer</span></a></strong>. From the Project AirSim repository root, run the following on Windows from the <code class="docutils literal notranslate"><span class="pre">x64</span> <span class="pre">Native</span> <span class="pre">Tools</span> <span class="pre">Command</span> <span class="pre">Prompt</span> <span class="pre">for</span> <span class="pre">VS</span> <span class="pre">2022</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">build</span><span class="o">.</span><span class="n">cmd</span> <span class="n">simlibs_release</span>
+</pre></div>
+</div>
+<p>On Linux, run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="n">simlibs_release</span>
+</pre></div>
+</div>
+<p>The sim libs build stages the NNG libraries and MessagePack headers used by the MEX build scripts under each S-function directory’s <code class="docutils literal notranslate"><span class="pre">_deps/</span></code> folder. The MEX scripts use the same MessagePack configuration as the native build, without requiring Boost headers. Keep the bridge sources and sim libs from the same checkout.</p>
+<p>In the MATLAB Command Window, start at the repository root and select a C++ compiler with <code class="docutils literal notranslate"><span class="pre">mex</span> <span class="pre">-setup</span> <span class="pre">C++</span></code>. On Windows, select Microsoft Visual C++, which is also used to build the sim libs. Then build and copy the bridges into the stock model directory:</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">repo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">pwd</span><span class="p">;</span>
+<span class="n">model_dir</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span><span class="w"> </span><span class="s">'client'</span><span class="p">,</span><span class="w"> </span><span class="s">'python'</span><span class="p">,</span><span class="w"> </span><span class="s">'example_user_scripts'</span><span class="p">,</span><span class="w"> </span><span class="s">'simulink'</span><span class="p">);</span>
+<span class="nb">cd</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span><span class="w"> </span><span class="s">'physics'</span><span class="p">,</span><span class="w"> </span><span class="s">'matlab_sfunc'</span><span class="p">))</span>
+<span class="n">buildMatlabPhysicsModelSfcn</span>
+<span class="s">copyfile(['matlab_physics_model_sfcn.'</span><span class="w"> </span><span class="s">mexext],</span><span class="w"> </span><span class="s">model_dir)</span>
+<span class="nb">cd</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span><span class="w"> </span><span class="s">'vehicle_apis'</span><span class="p">,</span><span class="w"> </span><span class="s">'multirotor_api'</span><span class="p">,</span><span class="w"> </span><span class="s">'matlab_sfunc'</span><span class="p">))</span>
+<span class="n">buildMatlabControlModelSfcn</span>
+<span class="s">copyfile(['matlab_control_model_sfcn.'</span><span class="w"> </span><span class="s">mexext],</span><span class="w"> </span><span class="s">model_dir)</span>
+<span class="nb">cd</span><span class="p">(</span><span class="n">repo</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These build commands can also run with <code class="docutils literal notranslate"><span class="pre">matlab</span> <span class="pre">-batch</span></code> after selecting the compiler. Copying the rebuilt files replaces the bundled binaries for the current platform. Rebuilt binaries are specific to the platform and MATLAB release used to build them; do not commit them unless intentionally updating the bundled binaries.</p>
+</section>
+</section>
+<section id="desktop-startup">
+<h2>Desktop startup<a class="headerlink" href="#desktop-startup" title="Link to this heading"></a></h2>
+<p>Open a MATLAB desktop under the same user account as the Python client. From the repository root in MATLAB:</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="p">(</span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">pwd</span><span class="p">,</span><span class="w"> </span><span class="s">'client'</span><span class="p">,</span><span class="w"> </span><span class="s">'python'</span><span class="p">,</span><span class="w"> </span><span class="s">'example_user_scripts'</span><span class="p">,</span><span class="w"> </span><span class="s">'simulink'</span><span class="p">))</span>
+<span class="n">load_quadrotor_simulink_physics_model</span>
+</pre></div>
+</div>
+<p>The loader supplies the stock aircraft parameters, opens the model, and shares the desktop as <code class="docutils literal notranslate"><span class="pre">MATLABEngine</span></code>. Use the loader corresponding to the desired example:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>MATLAB loader</p></th>
+<th class="head"><p>Python script</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Quadrotor physics with SimpleFlight</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load_quadrotor_simulink_physics_model</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulink_physics_quadrotor.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Quadtiltrotor physics with SimpleFlight</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load_quadtiltrotor_simulink_physics_model</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulink_physics_quadtiltrotor.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Simulink controller with FastPhysics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load_quadrotor_simulink_control_model_navigation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulink_controller_quadrotor.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulink physics and controller</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load_quadrotor_simulink_combined_model</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulink_combined_quadrotor.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Leave the MATLAB desktop open while running the examples.</p>
+</section>
+<section id="run-an-example">
+<h2>Run an example<a class="headerlink" href="#run-an-example" title="Link to this heading"></a></h2>
+<p>Start the simulation server, for example by pressing Play in the Unreal editor. In the activated Python environment, run from the repository root:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">client</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">example_user_scripts</span>
+<span class="n">python</span> <span class="n">simulink_physics_quadrotor</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>The Python script connects to the shared Engine, loads its scene, and starts the Simulink model through the Engine API. Physics examples execute takeoff, flight, and landing commands. The controller-only example follows stock waypoints in MATLAB. The combined example sends a repeating actuator ramp to demonstrate both bridges; it does not provide waypoint guidance. Press Enter in the terminal to end either controller example. When an example ends, the script stops the Simulink model through the Engine API.</p>
+<p>Run live examples one at a time. Load the corresponding MATLAB parameters before switching examples. End the Python example before stopping the simulation server, and keep the desktop open for another run. The scene and robot configurations are in <code class="docutils literal notranslate"><span class="pre">client/python/example_user_scripts/sim_config/</span></code>; the loaders, models, and MEX files are in its sibling <code class="docutils literal notranslate"><span class="pre">simulink/</span></code> directory.</p>
+</section>
+<section id="transport-lifecycle">
+<h2>Transport lifecycle<a class="headerlink" href="#transport-lifecycle" title="Link to this heading"></a></h2>
+<p>The stock physics and controller blocks open their listeners before their first model update. The server waits for each reply without busy polling; stopping the scene closes its sockets and interrupts pending connection, send, or receive operations. A delayed physics reply keeps the current numerical step pending. It does not produce a replacement state or skip a plant update.</p>
+<p>By default, each block waits up to five wall-clock seconds to receive the next request or send its reply. An optional fourth S-function parameter overrides this deadline, for example <code class="docutils literal notranslate"><span class="pre">hostname,portnumber,timestep,30</span></code>. It must be a positive finite value; zero, negative values, <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, and <code class="docutils literal notranslate"><span class="pre">Inf</span></code> are rejected. The original three-parameter form remains supported with the five-second default. The timeout is independent of the model sample period and simulation clock. Pausing, debugging, or loading a scene longer than the deadline stops the model with an error; choose a longer finite deadline when needed. After a model error, stop or reload the scene before restarting the workflow. Each block closes its own listener, so other instances remain usable. The MEX modules remain loaded until MATLAB exits to keep NNG worker code available between runs; restart MATLAB before rebuilding a loaded module.</p>
+<p>Runtime supplies flat-ground contact information to MATLAB physics vehicles. The external plant owns the contact response; see the <span class="xref myst">Runtime capabilities</span>.</p>
+<section id="stopping-a-model-while-its-peer-is-unavailable">
+<h3>Stopping a model while its peer is unavailable<a class="headerlink" href="#stopping-a-model-while-its-peer-is-unavailable" title="Link to this heading"></a></h3>
+<p>Scene shutdown interrupts the Runtime’s socket waits. Simulink dispatches Stop
+between callbacks, so Stop can remain pending during a synchronous <code class="docutils literal notranslate"><span class="pre">mdlUpdate</span></code>.
+All stock block waits now have finite deadlines: with the default settings a
+missing peer releases the callback with a timeout error after five seconds,
+plus MATLAB scheduling and cleanup time. A longer custom deadline also
+increases the possible delay before Stop can run. Stop the model
+while the simulator is still exchanging requests for normal, error-free shutdown.</p>
+<p>The stock blocks support Fast Restart. Their operating point excludes transient
+socket handles and error text; each run opens a fresh listener and closes it at
+termination. Restart the simulator scene together with the model: restoring a
+Simulink operating point does not restore the external simulator state.</p>
+</section>
+<section id="testing-the-stock-blocks">
+<h3>Testing the stock blocks<a class="headerlink" href="#testing-the-stock-blocks" title="Link to this heading"></a></h3>
+<p>Native wrapper tests exercise socket closure from another thread; they do not
+verify that Simulink can dispatch Stop during a blocked update. To exercise the
+real callbacks, rebuild both MEX modules, add <code class="docutils literal notranslate"><span class="pre">physics/matlab_sfunc</span></code> to the MATLAB
+path, and run:</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">testTransportLifecycle</span><span class="p">(</span><span class="s">'/absolute/path/to/rebuilt/mex/files'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This creates temporary models for both blocks and checks the three- and
+four-parameter forms, invalid parameters, timeout errors, and restart after an
+error. It does not require a simulator and does not modify the stock models.</p>
+<p>With MATLAB Engine for Python, <code class="docutils literal notranslate"><span class="pre">pynng</span></code>, and <code class="docutils literal notranslate"><span class="pre">msgpack</span></code> installed, run
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">physics/matlab_sfunc/test_transport_engine.py</span> <span class="pre">/absolute/path/to/rebuilt/mex</span></code>
+to verify three Fast Restart runs per block with real request/reply traffic.
+The test asserts that Simulink retains the compiled model between runs, then
+checks that Stop completes after the default timeout with a connected peer
+that never sends a request, including restart after that timeout.</p>
+<hr class="docutils" />
+<p>Copyright (C) Microsoft Corporation.<br />
+Copyright (C) 2025 IAMAI CONSULTING CORP</p>
+<p>MIT License. All rights reserved.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="jsbsim.html" class="btn btn-neutral float-left" title="JSBSim Physics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="no_physics.html" class="btn btn-neutral float-right" title="No Physics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
